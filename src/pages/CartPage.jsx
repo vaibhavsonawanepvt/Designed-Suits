@@ -1,20 +1,46 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
+import { ArrowRight, Minus, Plus, ShoppingBag, Tag, Trash2, X } from 'lucide-react';
 import SafeImage from '../components/SafeImage';
 import { useStore } from '../context/useStore';
 import { formatCurrency, getDiscountedPrice } from '../utils/formatters';
 import './CartPage.css';
 
 export default function CartPage() {
-  const { cart, updateCartQuantity, removeFromCart, clearCart } = useStore();
+  const {
+    cart,
+    updateCartQuantity,
+    removeFromCart,
+    clearCart,
+    appliedCoupon,
+    applyCoupon,
+    removeCoupon,
+  } = useStore();
+  const [couponInput, setCouponInput] = useState('');
+  const [couponError, setCouponError] = useState('');
 
   const subtotal = cart.reduce((sum, item) => {
     const unit = getDiscountedPrice(item.price, item.discount);
     return sum + unit * item.quantity;
   }, 0);
 
-  const shipping = subtotal >= 5000 || subtotal === 0 ? 0 : 199;
-  const total = subtotal + shipping;
+  const couponDiscount = appliedCoupon
+    ? Math.round((subtotal * appliedCoupon.discountPercent) / 100)
+    : 0;
+  const discountedSubtotal = Math.max(0, subtotal - couponDiscount);
+  const shipping = discountedSubtotal >= 5000 || subtotal === 0 ? 0 : 199;
+  const total = discountedSubtotal + shipping;
+
+  const handleApplyCoupon = (e) => {
+    e.preventDefault();
+    const res = applyCoupon(couponInput);
+    if (!res.ok) {
+      setCouponError(res.message);
+    } else {
+      setCouponError('');
+      setCouponInput('');
+    }
+  };
 
   return (
     <div className="cart-page">
@@ -116,18 +142,49 @@ export default function CartPage() {
 
             <aside className="cart-summary-card">
               <h3>Order Summary</h3>
+
+              {appliedCoupon ? (
+                <div className="applied-coupon-pill">
+                  <span>
+                    <Tag size={14} /> Code <strong>{appliedCoupon.code}</strong> ({appliedCoupon.discountPercent}% OFF)
+                  </span>
+                  <button type="button" onClick={removeCoupon} aria-label="Remove coupon">
+                    <X size={14} />
+                  </button>
+                </div>
+              ) : (
+                <form className="coupon-form" onSubmit={handleApplyCoupon}>
+                  <input
+                    type="text"
+                    placeholder="Promo code (e.g. ATELIER15)"
+                    value={couponInput}
+                    onChange={(e) => setCouponInput(e.target.value)}
+                  />
+                  <button type="submit" className="btn btn-outline btn-sm">
+                    Apply
+                  </button>
+                </form>
+              )}
+              {couponError && <p className="coupon-error">{couponError}</p>}
+
               <div className="summary-rows">
                 <div className="summary-row">
                   <span>Subtotal</span>
                   <span>{formatCurrency(subtotal)}</span>
                 </div>
+                {couponDiscount > 0 && (
+                  <div className="summary-row coupon-discount-row">
+                    <span>Promo Discount ({appliedCoupon.code})</span>
+                    <span>-{formatCurrency(couponDiscount)}</span>
+                  </div>
+                )}
                 <div className="summary-row">
                   <span>Express Insured Shipping</span>
                   <span>{shipping === 0 ? 'Complimentary' : formatCurrency(shipping)}</span>
                 </div>
                 {shipping > 0 && (
                   <p className="shipping-note">
-                    Add {formatCurrency(5000 - subtotal)} more for complimentary delivery.
+                    Add {formatCurrency(5000 - discountedSubtotal)} more for complimentary delivery.
                   </p>
                 )}
                 <div className="summary-divider" />

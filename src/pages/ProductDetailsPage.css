@@ -196,6 +196,39 @@
   color: var(--color-black);
 }
 
+.option-label-between {
+  justify-content: space-between;
+}
+
+.option-label-between > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.size-guide-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  text-transform: none;
+  letter-spacing: 0.02em;
+  text-decoration: underline;
+}
+
+.detail-wishlist-btn {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.detail-wishlist-btn.active {
+  background-color: var(--color-gold-bg);
+  border-color: var(--color-gold-dark);
+  color: var(--color-gold-dark);
+}
+
 .detail-color-list {
   display: flex;
   flex-wrap: wrap;
@@ -337,10 +370,13 @@
   .gallery-thumbs {
     flex-direction: row;
     order: 2;
+    overflow-x: auto;
+    padding-bottom: 4px;
   }
 
   .thumb-btn {
     width: 72px;
+    flex-shrink: 0;
   }
 
   .detail-actions,

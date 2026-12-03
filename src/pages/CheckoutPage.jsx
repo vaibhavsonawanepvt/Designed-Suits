@@ -10,7 +10,7 @@ import {
 import './CheckoutPage.css';
 
 export default function CheckoutPage() {
-  const { cart, placeOrder } = useStore();
+  const { cart, placeOrder, appliedCoupon } = useStore();
 
   const [customerName, setCustomerName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -25,8 +25,12 @@ export default function CheckoutPage() {
     return sum + unit * item.quantity;
   }, 0);
 
-  const shipping = subtotal >= 5000 || subtotal === 0 ? 0 : 199;
-  const total = subtotal + shipping;
+  const couponDiscount = appliedCoupon
+    ? Math.round((subtotal * appliedCoupon.discountPercent) / 100)
+    : 0;
+  const discountedSubtotal = Math.max(0, subtotal - couponDiscount);
+  const shipping = discountedSubtotal >= 5000 || subtotal === 0 ? 0 : 199;
+  const total = discountedSubtotal + shipping;
 
   const validate = () => {
     const nextErrors = {};
@@ -238,6 +242,12 @@ export default function CheckoutPage() {
                   <span>Subtotal</span>
                   <span>{formatCurrency(subtotal)}</span>
                 </div>
+                {couponDiscount > 0 && (
+                  <div className="summary-row" style={{ color: 'var(--color-success)', fontWeight: 600 }}>
+                    <span>Promo ({appliedCoupon.code})</span>
+                    <span>-{formatCurrency(couponDiscount)}</span>
+                  </div>
+                )}
                 <div className="summary-row">
                   <span>Shipping</span>
                   <span>{shipping === 0 ? 'Complimentary' : formatCurrency(shipping)}</span>

@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Menu, Search, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
+import { Heart, Menu, Search, ShieldCheck, ShoppingBag, Sparkles, X } from 'lucide-react';
 import { useStore } from '../context/useStore';
 import './Navbar.css';
 
 export default function Navbar() {
-  const { cartCount } = useStore();
+  const { cartCount, wishlist, setWishlistOpen } = useStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
@@ -31,7 +31,7 @@ export default function Navbar() {
         <div className="container announcement-inner">
           <Sparkles size={14} className="announcement-icon" />
           <span>
-            Complimentary Tailoring &amp; Express Delivery • Up to <strong>20% OFF</strong> Seasonal Atelier Suits
+            Free Pan-India Delivery Above ₹5,000 • Use Code: <strong>ATELIER15</strong> for Extra 15% OFF
           </span>
         </div>
       </div>
@@ -94,6 +94,16 @@ export default function Navbar() {
               aria-label="Search suits"
             >
               <Search size={20} />
+            </button>
+
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setWishlistOpen(true)}
+              aria-label="Saved suits wishlist"
+            >
+              <Heart size={20} />
+              {wishlist.length > 0 && <span className="cart-badge">{wishlist.length}</span>}
             </button>
 
             <Link to="/cart" className="icon-btn cart-btn" aria-label="Shopping bag">

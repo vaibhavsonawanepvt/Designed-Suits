@@ -341,3 +341,24 @@
     align-items: flex-start;
   }
 }
+
+@media (max-width: 600px) {
+  .admin-panel {
+    padding: 18px 14px;
+  }
+
+  .admin-panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 10px 14px;
+  }
+
+  .admin-stat-card {
+    padding: 16px;
+  }
+}

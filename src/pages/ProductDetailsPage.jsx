@@ -3,8 +3,10 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Check,
+  Heart,
   Minus,
   Plus,
+  Ruler,
   ShieldCheck,
   ShoppingBag,
   Star,
@@ -13,13 +15,14 @@ import {
 } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import SafeImage from '../components/SafeImage';
+import SizeGuideModal from '../components/SizeGuideModal';
 import { useStore } from '../context/useStore';
 import { formatCurrency, getDiscountedPrice } from '../utils/formatters';
 import './ProductDetailsPage.css';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
-  const { products, addToCart } = useStore();
+  const { products, addToCart, toggleWishlist, isWishlisted } = useStore();
 
   const product = products.find((p) => p.id === id);
 
@@ -43,11 +46,13 @@ export default function ProductDetailsPage() {
       product={product}
       products={products}
       addToCart={addToCart}
+      toggleWishlist={toggleWishlist}
+      wishlisted={isWishlisted(product.id)}
     />
   );
 }
 
-function ProductDetailsContent({ product, products, addToCart }) {
+function ProductDetailsContent({ product, products, addToCart, toggleWishlist, wishlisted }) {
   const navigate = useNavigate();
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState(product.sizes?.[0] || 'M');
@@ -55,6 +60,7 @@ function ProductDetailsContent({ product, products, addToCart }) {
     product.colors?.[0]?.name || 'Midnight Black'
   );
   const [quantity, setQuantity] = useState(1);
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
 
   const finalPrice = getDiscountedPrice(product.price, product.discount);
   const relatedProducts = products
@@ -175,9 +181,19 @@ function ProductDetailsContent({ product, products, addToCart }) {
             {/* Size Selection */}
             {product.sizes?.length > 0 && (
               <div className="detail-option-block">
-                <div className="option-label-row">
-                  <span>Select Size:</span>
-                  <strong>{selectedSize}</strong>
+                <div className="option-label-row option-label-between">
+                  <div>
+                    <span>Select Size:</span>
+                    <strong>{selectedSize}</strong>
+                  </div>
+                  <button
+                    type="button"
+                    className="size-guide-trigger"
+                    onClick={() => setSizeGuideOpen(true)}
+                  >
+                    <Ruler size={14} />
+                    Size Guide
+                  </button>
                 </div>
                 <div className="detail-size-list">
                   {product.sizes.map((size) => (
@@ -230,6 +246,15 @@ function ProductDetailsContent({ product, products, addToCart }) {
               </button>
             </div>
 
+            <button
+              type="button"
+              className={`btn btn-outline detail-wishlist-btn ${wishlisted ? 'active' : ''}`}
+              onClick={() => toggleWishlist(product)}
+            >
+              <Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} />
+              {wishlisted ? 'Saved in Wishlist' : 'Save to Wishlist'}
+            </button>
+
             <div className="detail-perks">
               <div className="perk-row">
                 <Truck size={17} />
@@ -262,6 +287,8 @@ function ProductDetailsContent({ product, products, addToCart }) {
           </section>
         )}
       </div>
+
+      <SizeGuideModal open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} />
     </div>
   );
 }

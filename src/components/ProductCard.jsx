@@ -1,18 +1,31 @@
 import { Link } from 'react-router-dom';
-import { Eye, ShoppingBag, Star } from 'lucide-react';
+import { Eye, Heart, ShoppingBag, Star } from 'lucide-react';
 import { useStore } from '../context/useStore';
 import { formatCurrency, getDiscountedPrice } from '../utils/formatters';
 import SafeImage from './SafeImage';
 import './ProductCard.css';
 
 export default function ProductCard({ product }) {
-  const { addToCart } = useStore();
+  const { addToCart, toggleWishlist, isWishlisted, setQuickViewProduct } = useStore();
   const finalPrice = getDiscountedPrice(product.price, product.discount);
+  const wishlisted = isWishlisted(product.id);
 
   const handleQuickAdd = (e) => {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product, product.sizes?.[0], product.colors?.[0]?.name, 1);
+  };
+
+  const handleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    toggleWishlist(product);
+  };
+
+  const handleQuickView = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setQuickViewProduct(product);
   };
 
   return (
@@ -27,11 +40,20 @@ export default function ProductCard({ product }) {
           {product.isNewArrival && <span className="badge badge-new">New</span>}
         </div>
 
+        <button
+          type="button"
+          className={`wishlist-float-btn ${wishlisted ? 'active' : ''}`}
+          onClick={handleWishlist}
+          aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
+        >
+          <Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} />
+        </button>
+
         <div className="product-card-overlay">
-          <span className="overlay-action">
+          <button type="button" className="overlay-action" onClick={handleQuickView}>
             <Eye size={16} />
-            View Details
-          </span>
+            Quick View
+          </button>
         </div>
       </Link>
 

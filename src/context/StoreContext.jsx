@@ -7,6 +7,12 @@ const STORAGE_KEYS = {
   CATEGORIES: 'dsb_categories_v2_inr',
   CART: 'dsb_cart_v2_inr',
   ORDERS: 'dsb_orders_v2_inr',
+  WISHLIST: 'dsb_wishlist_v2_inr',
+};
+
+const VALID_COUPONS = {
+  ATELIER15: 15,
+  WELCOME10: 10,
 };
 
 function readStorage(key, fallback) {
@@ -25,6 +31,10 @@ export function StoreProvider({ children }) {
   const [categories, setCategories] = useState(() => readStorage(STORAGE_KEYS.CATEGORIES, INITIAL_CATEGORIES));
   const [cart, setCart] = useState(() => readStorage(STORAGE_KEYS.CART, []));
   const [orders, setOrders] = useState(() => readStorage(STORAGE_KEYS.ORDERS, INITIAL_ORDERS));
+  const [wishlist, setWishlist] = useState(() => readStorage(STORAGE_KEYS.WISHLIST, []));
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [quickViewProduct, setQuickViewProduct] = useState(null);
+  const [wishlistOpen, setWishlistOpen] = useState(false);
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
@@ -42,6 +52,10 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
   }, [orders]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.WISHLIST, JSON.stringify(wishlist));
+  }, [wishlist]);
 
   const showToast = (message, type = 'success') => {
     setToast({ id: Date.now(), message, type });
@@ -116,6 +130,7 @@ export function StoreProvider({ children }) {
     };
     setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
+    setAppliedCoupon(null);
     showToast('Order placed successfully!');
     return newOrder;
   };
@@ -177,7 +192,41 @@ export function StoreProvider({ children }) {
     showToast('Category removed', 'info');
   };
 
+  const toggleWishlist = (product) => {
+    setWishlist((prev) => {
+      const exists = prev.some((id) => id === product.id);
+      if (exists) {
+        showToast(`Removed "${product.name}" from saved suits`, 'info');
+        return prev.filter((id) => id !== product.id);
+      }
+      showToast(`Saved "${product.name}" to your wishlist`);
+      return [...prev, product.id];
+    });
+  };
+
+  const isWishlisted = (productId) => wishlist.includes(productId);
+
+  const applyCoupon = (rawCode) => {
+    const code = rawCode.trim().toUpperCase();
+    if (!code) {
+      return { ok: false, message: 'Please enter a promo code.' };
+    }
+    const percent = VALID_COUPONS[code];
+    if (!percent) {
+      return { ok: false, message: 'Invalid code. Try ATELIER15 or WELCOME10.' };
+    }
+    setAppliedCoupon({ code, discountPercent: percent });
+    showToast(`Promo code ${code} applied (${percent}% OFF)`);
+    return { ok: true };
+  };
+
+  const removeCoupon = () => {
+    setAppliedCoupon(null);
+    showToast('Promo code removed', 'info');
+  };
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const wishlistProducts = products.filter((p) => wishlist.includes(p.id));
 
   return (
     <StoreContext.Provider
@@ -187,6 +236,17 @@ export function StoreProvider({ children }) {
         cart,
         cartCount,
         orders,
+        wishlist,
+        wishlistProducts,
+        wishlistOpen,
+        setWishlistOpen,
+        toggleWishlist,
+        isWishlisted,
+        appliedCoupon,
+        applyCoupon,
+        removeCoupon,
+        quickViewProduct,
+        setQuickViewProduct,
         toast,
         setToast,
         showToast,

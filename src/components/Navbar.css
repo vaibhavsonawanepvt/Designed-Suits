@@ -237,3 +237,38 @@
     font-weight: 600;
   }
 }
+
+@media (max-width: 480px) {
+  .announcement-bar {
+    font-size: 0.66rem;
+    padding: 6px 0;
+  }
+
+  .navbar-inner {
+    height: 68px;
+    gap: 10px;
+  }
+
+  .brand-main {
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-sub {
+    font-size: 0.55rem;
+    letter-spacing: 0.28em;
+  }
+
+  .nav-actions {
+    gap: 4px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-search-form {
+    flex-wrap: wrap;
+  }
+}

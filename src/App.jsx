@@ -1,8 +1,10 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
+import QuickViewModal from './components/QuickViewModal';
 import ScrollToTop from './components/ScrollToTop';
 import Toast from './components/Toast';
+import WishlistDrawer from './components/WishlistDrawer';
 import { StoreProvider } from './context/StoreContext';
 import AboutPage from './pages/AboutPage';
 import AdminPage from './pages/AdminPage';
@@ -36,6 +38,8 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <QuickViewModal />
+          <WishlistDrawer />
           <Toast />
         </div>
       </BrowserRouter>

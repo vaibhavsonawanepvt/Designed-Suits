@@ -65,6 +65,31 @@
   color: var(--color-black);
 }
 
+.wishlist-float-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(13, 13, 13, 0.08);
+  transition: all var(--transition-fast);
+}
+
+.wishlist-float-btn:hover,
+.wishlist-float-btn.active {
+  background-color: var(--color-black);
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+  transform: scale(1.06);
+}
+
 .product-card-overlay {
   position: absolute;
   inset: 0;

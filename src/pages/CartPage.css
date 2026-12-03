@@ -157,9 +157,55 @@
 .cart-summary-card h3 {
   font-family: var(--font-serif);
   font-size: 1.6rem;
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   padding-bottom: 14px;
   border-bottom: 1px solid var(--color-border);
+}
+
+.coupon-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.coupon-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  background-color: var(--color-cream);
+}
+
+.coupon-error {
+  font-size: 0.78rem;
+  color: var(--color-danger);
+  margin-bottom: 12px;
+}
+
+.applied-coupon-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  font-size: 0.84rem;
+  margin-bottom: 16px;
+}
+
+.applied-coupon-pill span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.coupon-discount-row {
+  color: var(--color-success);
+  font-weight: 600;
 }
 
 .summary-rows {
