@@ -1,0 +1,50 @@
+:root {
+  /* Luxury Color Palette: Cream, White, Black & Gold */
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F2ECE1;
+  --color-white: #FFFFFF;
+  --color-black: #0D0D0D;
+  --color-charcoal: #1E1E1E;
+  --color-muted: #6B6560;
+  --color-border: #E6DFD3;
+  --color-border-strong: #D1C7B7;
+
+  /* Gold Accents */
+  --color-gold: #C6A253;
+  --color-gold-dark: #A68236;
+  --color-gold-light: #E8D5A7;
+  --color-gold-bg: rgba(198, 162, 83, 0.1);
+
+  /* Semantic Colors */
+  --color-success: #2E6F40;
+  --color-success-bg: #EBF5EE;
+  --color-danger: #B33A3A;
+  --color-danger-bg: #FDECEC;
+  --color-warning: #B7791F;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Shadows & Elevation */
+  --shadow-sm: 0 2px 8px rgba(13, 13, 13, 0.04);
+  --shadow-md: 0 8px 24px rgba(13, 13, 13, 0.08);
+  --shadow-lg: 0 16px 40px rgba(13, 13, 13, 0.12);
+  --shadow-gold: 0 6px 20px rgba(198, 162, 83, 0.25);
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --container-max: 1320px;
+  --header-height: 80px;
+}
