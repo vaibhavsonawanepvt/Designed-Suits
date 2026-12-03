@@ -10,9 +10,9 @@
 }
 
 .product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-gold-light);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 32px rgba(13, 13, 13, 0.1), 0 0 0 1px rgba(198, 162, 83, 0.35);
+  border-color: var(--color-gold);
 }
 
 .product-card-media {

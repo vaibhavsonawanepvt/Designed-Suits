@@ -13,7 +13,7 @@ export default function CartPage() {
     return sum + unit * item.quantity;
   }, 0);
 
-  const shipping = subtotal >= 400 || subtotal === 0 ? 0 : 25;
+  const shipping = subtotal >= 5000 || subtotal === 0 ? 0 : 199;
   const total = subtotal + shipping;
 
   return (
@@ -127,7 +127,7 @@ export default function CartPage() {
                 </div>
                 {shipping > 0 && (
                   <p className="shipping-note">
-                    Add {formatCurrency(400 - subtotal)} more for complimentary delivery.
+                    Add {formatCurrency(5000 - subtotal)} more for complimentary delivery.
                   </p>
                 )}
                 <div className="summary-divider" />

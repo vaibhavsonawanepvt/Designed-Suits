@@ -3,10 +3,10 @@ import { INITIAL_CATEGORIES, INITIAL_ORDERS, INITIAL_PRODUCTS } from '../data/in
 import { StoreContext } from './useStore';
 
 const STORAGE_KEYS = {
-  PRODUCTS: 'dsb_products_v1',
-  CATEGORIES: 'dsb_categories_v1',
-  CART: 'dsb_cart_v1',
-  ORDERS: 'dsb_orders_v1',
+  PRODUCTS: 'dsb_products_v2_inr',
+  CATEGORIES: 'dsb_categories_v2_inr',
+  CART: 'dsb_cart_v2_inr',
+  ORDERS: 'dsb_orders_v2_inr',
 };
 
 function readStorage(key, fallback) {

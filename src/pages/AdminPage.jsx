@@ -265,13 +265,13 @@ export default function AdminPage() {
                   </div>
 
                   <div className="form-field">
-                    <label>Price (USD) *</label>
+                    <label>Price (INR ₹) *</label>
                     <input
                       type="number"
                       min="1"
                       value={productForm.price}
                       onChange={(e) => setProductForm({ ...productForm, price: e.target.value })}
-                      placeholder="550"
+                      placeholder="16999"
                     />
                   </div>
 

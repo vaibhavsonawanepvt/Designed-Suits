@@ -25,7 +25,7 @@ export default function CheckoutPage() {
     return sum + unit * item.quantity;
   }, 0);
 
-  const shipping = subtotal >= 400 || subtotal === 0 ? 0 : 25;
+  const shipping = subtotal >= 5000 || subtotal === 0 ? 0 : 199;
   const total = subtotal + shipping;
 
   const validate = () => {

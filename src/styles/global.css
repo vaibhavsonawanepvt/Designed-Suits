@@ -100,6 +100,8 @@ button {
 
 /* Buttons */
 .btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -110,8 +112,31 @@ button {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
   white-space: nowrap;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn:hover::after {
+  left: 140%;
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-primary {
@@ -184,11 +209,43 @@ button {
 @keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes revealScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
   }
 }
 
@@ -202,7 +259,46 @@ button {
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.5s var(--transition-base) forwards;
+  animation: fadeInUp 0.65s var(--transition-base) both;
+}
+
+.products-grid > *,
+.shop-grid > *,
+.categories-grid > *,
+.home-categories-grid > *,
+.related-grid > * {
+  animation: fadeInUp 0.55s var(--transition-base) both;
+}
+
+.products-grid > *:nth-child(2),
+.shop-grid > *:nth-child(2),
+.categories-grid > *:nth-child(2),
+.home-categories-grid > *:nth-child(2) {
+  animation-delay: 0.07s;
+}
+
+.products-grid > *:nth-child(3),
+.shop-grid > *:nth-child(3),
+.categories-grid > *:nth-child(3),
+.home-categories-grid > *:nth-child(3) {
+  animation-delay: 0.14s;
+}
+
+.products-grid > *:nth-child(4),
+.shop-grid > *:nth-child(4),
+.categories-grid > *:nth-child(4),
+.home-categories-grid > *:nth-child(4) {
+  animation-delay: 0.21s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Empty & Loading States */

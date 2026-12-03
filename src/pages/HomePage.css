@@ -33,6 +33,7 @@
   letter-spacing: 0.22em;
   text-transform: uppercase;
   margin-bottom: 18px;
+  animation: fadeInUp 0.55s var(--transition-base) both;
 }
 
 .hero-title {
@@ -42,6 +43,7 @@
   line-height: 1.06;
   margin-bottom: 20px;
   color: var(--color-white);
+  animation: fadeInUp 0.65s var(--transition-base) 0.1s both;
 }
 
 .hero-subtitle {
@@ -50,6 +52,7 @@
   line-height: 1.75;
   max-width: 520px;
   margin-bottom: 32px;
+  animation: fadeInUp 0.65s var(--transition-base) 0.2s both;
 }
 
 .hero-cta-group {
@@ -57,6 +60,7 @@
   flex-wrap: wrap;
   gap: 14px;
   margin-bottom: 42px;
+  animation: fadeInUp 0.65s var(--transition-base) 0.3s both;
 }
 
 .hero-stats {
@@ -64,6 +68,7 @@
   gap: 36px;
   padding-top: 24px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
+  animation: fadeInUp 0.65s var(--transition-base) 0.4s both;
 }
 
 .hero-stats strong {
@@ -94,6 +99,7 @@
   overflow: hidden;
   border: 1px solid rgba(198, 162, 83, 0.4);
   box-shadow: var(--shadow-lg);
+  animation: revealScale 0.8s var(--transition-base) 0.15s both;
 }
 
 .hero-img-primary img,
@@ -102,6 +108,12 @@
   height: 100%;
   object-fit: cover;
   object-position: top center;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-img-primary:hover img,
+.hero-img-secondary:hover img {
+  transform: scale(1.04);
 }
 
 .hero-img-secondary {
@@ -111,6 +123,7 @@
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.2);
   transform: translateY(-24px);
+  animation: revealScale 0.85s var(--transition-base) 0.3s both;
 }
 
 .hero-floating-card {
@@ -123,6 +136,7 @@
   border: 1px solid var(--color-gold);
   padding: 12px 14px;
   border-radius: var(--radius-sm);
+  animation: floatSlow 4.5s ease-in-out infinite;
 }
 
 .floating-tag {
@@ -313,6 +327,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  animation: floatSlow 4s ease-in-out infinite;
 }
 
 .promo-discount-circle span {

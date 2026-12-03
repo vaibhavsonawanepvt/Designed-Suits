@@ -18,7 +18,7 @@ export default function ShopPage() {
 
   const [selectedSize, setSelectedSize] = useState('All');
   const [selectedColor, setSelectedColor] = useState('All');
-  const [maxPrice, setMaxPrice] = useState(1000);
+  const [maxPrice, setMaxPrice] = useState(35000);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -94,7 +94,7 @@ export default function ShopPage() {
   const resetAllFilters = () => {
     setSelectedSize('All');
     setSelectedColor('All');
-    setMaxPrice(1000);
+    setMaxPrice(35000);
     setSearchParams({});
   };
 
@@ -202,16 +202,16 @@ export default function ShopPage() {
             </div>
             <input
               type="range"
-              min="250"
-              max="1000"
-              step="25"
+              min="5000"
+              max="35000"
+              step="1000"
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
               className="price-slider"
             />
             <div className="price-range-bounds">
-              <span>$250</span>
-              <span>$1,000</span>
+              <span>₹5,000</span>
+              <span>₹35,000</span>
             </div>
           </div>
         </aside>
